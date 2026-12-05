@@ -627,7 +627,7 @@ const DATA = {
     tags: ["Python","Flask","Docker","GitHub Actions","GHCR","Render","pytest","ruff"],
     duties: [
       "Wrote a five-job GitHub Actions workflow: lint, test, build and push, deploy, verify. Each job runs only if the jobs before it pass.",
-      "Gated the image build on ruff and a seven-test pytest suite, so a failing test never produces an image.",
+      "Gated the image build on ruff and a nine-test pytest suite, so a failing test never produces an image.",
       "Built a multi-stage Docker image that runs as a non-root user, tagged by commit SHA and pushed to GitHub Container Registry. Pull requests build the image but never push it.",
       "Added a deploy job that calls a Render deploy hook, limited to pushes on main.",
       "Added a verify job that polls /health for up to five minutes until the live service reports the commit just shipped, and fails the run if it never does."
