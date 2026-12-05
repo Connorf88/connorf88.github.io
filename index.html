@@ -72,7 +72,7 @@ a{color:inherit}
   border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:11px;letter-spacing:.1em;
   text-transform:uppercase;color:var(--ink-soft)}
 .run__bar b{color:var(--ink);font-weight:600}
-.run__grid{display:grid;grid-template-columns:repeat(7,1fr)}
+.run__grid{display:grid;grid-template-columns:repeat(5,1fr)}
 .stage{padding:16px 14px 18px;border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:10px;min-height:104px}
 .stage:last-child{border-right:none}
 .stage__name{font-family:var(--mono);font-size:11px;color:var(--ink-soft);line-height:1.35}
@@ -259,21 +259,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
     <span class="status"><span class="dot"></span>Seeking a DevOps / cloud internship</span>
     <h1>The distance between a commit and <em>production</em>.</h1>
     <p class="lede">I build that path — pipelines, infrastructure as code, and the runbook for the night it breaks at 2&nbsp;a.m.</p>
-    <p class="fine">Cloud computing, Purdue Global — September 2026. Belleville, NJ.<br>Everything below is built and documented, and labeled as either a live system or a reference build.</p>
+    <p class="fine">Cloud computing, Purdue Global — expected 2028. Belleville, NJ.<br>Everything below is built and documented, and labeled as either a pipeline build or a reference build.</p>
 
-    <div class="run" role="img" aria-label="A seven-stage deployment pipeline: lint, tests, security scan, image build, deploy to staging, manual approval gate, and deploy to production.">
+    <div class="run" role="img" aria-label="A five-job deployment pipeline: lint, test, build and push a Docker image to GitHub Container Registry, deploy to Render, and verify that the live service reports the new commit.">
       <div class="run__bar">
-        <span><b>outagewatch</b> · main</span>
-        <span>run #248 · passed</span>
+        <span><b>flask-showcase</b> · ci-cd.yml</span>
+        <span>5 jobs · GitHub Actions</span>
       </div>
       <div class="run__grid">
-        <div class="stage" style="--d:.2s"><span class="stage__name">ruff / lint</span><span class="stage__track"><span class="stage__fill"></span></span><span class="stage__meta">0:12</span></div>
-        <div class="stage" style="--d:.75s"><span class="stage__name">pytest</span><span class="stage__track"><span class="stage__fill"></span></span><span class="stage__meta">1:04</span></div>
-        <div class="stage" style="--d:1.3s"><span class="stage__name">trivy / checkov</span><span class="stage__track"><span class="stage__fill"></span></span><span class="stage__meta">0:48</span></div>
-        <div class="stage" style="--d:1.85s"><span class="stage__name">build → ECR</span><span class="stage__track"><span class="stage__fill"></span></span><span class="stage__meta">2:16</span></div>
-        <div class="stage" style="--d:2.4s"><span class="stage__name">deploy staging</span><span class="stage__track"><span class="stage__fill"></span></span><span class="stage__meta">1:31</span></div>
-        <div class="stage stage--gate" style="--d:2.95s"><span class="stage__name">approval gate</span><span class="stage__track"><span class="stage__fill"></span></span><span class="stage__meta">held</span></div>
-        <div class="stage" style="--d:3.85s"><span class="stage__name">deploy prod</span><span class="stage__track"><span class="stage__fill"></span></span><span class="stage__meta">1:52</span></div>
+        <div class="stage" style="--d:.2s"><span class="stage__name">ruff / lint</span><span class="stage__track"><span class="stage__fill"></span></span><span class="stage__meta">01</span></div>
+        <div class="stage" style="--d:.75s"><span class="stage__name">pytest</span><span class="stage__track"><span class="stage__fill"></span></span><span class="stage__meta">02</span></div>
+        <div class="stage" style="--d:1.3s"><span class="stage__name">build → GHCR</span><span class="stage__track"><span class="stage__fill"></span></span><span class="stage__meta">03</span></div>
+        <div class="stage" style="--d:1.85s"><span class="stage__name">deploy → Render</span><span class="stage__track"><span class="stage__fill"></span></span><span class="stage__meta">04</span></div>
+        <div class="stage stage--gate" style="--d:2.4s"><span class="stage__name">verify /health</span><span class="stage__track"><span class="stage__fill"></span></span><span class="stage__meta">05</span></div>
       </div>
     </div>
   </div>
@@ -291,7 +289,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
       <div class="tenet">
         <span class="tag">01 · Automate</span>
         <h3>If I did it twice by hand, it becomes a script</h3>
-        <p>Manual steps are where mistakes hide, and they're invisible until the person who knew them is out sick. Deploying OutageWatch used to be four terminal commands I ran in a particular order. Now it's a push, and the order lives in a file anyone can read.</p>
+        <p>Manual steps are where mistakes hide, and they're invisible until the person who knew them is out sick. In flask-showcase, shipping is a push: lint, test, build, deploy and verify run in order from one workflow file anyone can read.</p>
       </div>
       <div class="tenet">
         <span class="tag">02 · Verify</span>
@@ -313,14 +311,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
     <div class="sec-head">
       <span class="tag">Work</span>
       <h2 class="h2">Three builds, one delivery model</h2>
-      <p>One is running in front of real traffic; two are reference environments I built to work through decisions I had no production experience to draw on. Pick one to see the stack, the reasoning, and the files behind it.</p>
+      <p>One is a working pipeline with its code on GitHub; two are reference environments I built to work through decisions I had no production experience to draw on. Pick one to see the stack, the reasoning, and the files behind it.</p>
     </div>
 
     <div class="picker" role="tablist" aria-label="Projects">
-      <button class="pick" role="tab" id="tab-outagewatch" aria-controls="panel" aria-selected="true" data-key="outagewatch">
-        <span class="pick__top"><span class="pick__kind">Live system</span><span class="pick__yr">2026</span></span>
-        <span class="pick__name">OutageWatch</span>
-        <p class="pick__sub">Flask outage tracker on ECS Fargate, shipped by pipeline.</p>
+      <button class="pick" role="tab" id="tab-showcase" aria-controls="panel" aria-selected="true" data-key="showcase">
+        <span class="pick__top"><span class="pick__kind">Pipeline build</span><span class="pick__yr">2026</span></span>
+        <span class="pick__name">flask-showcase</span>
+        <p class="pick__sub">Flask service with a five-job GitHub Actions pipeline.</p>
       </button>
       <button class="pick" role="tab" id="tab-infra" aria-controls="panel" aria-selected="false" data-key="infra">
         <span class="pick__top"><span class="pick__kind is-ref">Reference build</span><span class="pick__yr">2026</span></span>
@@ -334,10 +332,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
       </button>
     </div>
 
-    <div class="detail" id="panel" role="tabpanel" aria-labelledby="tab-outagewatch">
+    <div class="detail" id="panel" role="tabpanel" aria-labelledby="tab-showcase">
       <div class="detail__main">
-        <span class="tag" id="d-kind">Live system</span>
-        <h3 id="d-title">OutageWatch</h3>
+        <span class="tag" id="d-kind">Pipeline build</span>
+        <h3 id="d-title">flask-showcase</h3>
         <p class="detail__lead" id="d-lead"></p>
         <div class="tags" id="d-tags"></div>
         <ul class="duties" id="d-duties"></ul>
@@ -349,17 +347,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
         <div class="detail__cta" id="d-cta"></div>
       </div>
 
-      <!-- OutageWatch: delivery flow -->
-      <figure class="diagram" data-diagram="outagewatch">
+      <!-- flask-showcase: delivery flow -->
+      <figure class="diagram" data-diagram="showcase">
         <figcaption>Delivery flow — commit to production</figcaption>
         <svg viewBox="0 0 980 250" xmlns="http://www.w3.org/2000/svg" role="img"
-             aria-label="A push to main runs CI checks and security scanning, publishes an image to ECR, deploys automatically to staging, waits at a manual approval gate, then deploys to production behind a load balancer. A rollback path returns from production to the previously published image.">
+             aria-label="A push to main runs ruff and pytest, builds a Docker image, pushes it to GitHub Container Registry tagged by commit, triggers a Render deploy, then polls the health endpoint until the live service reports the new commit. A health check that never reports the commit fails the run.">
           <defs>
             <marker id="a1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
               <path d="M0 0 L8 4 L0 8 z" fill="#94A0A3"/>
-            </marker>
-            <marker id="a1r" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
-              <path d="M0 0 L8 4 L0 8 z" fill="#E0A44E"/>
             </marker>
           </defs>
 
@@ -367,22 +362,22 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
           <text class="nl" x="64" y="88">push</text><text class="ns" x="64" y="105">main branch</text>
 
           <rect class="n" x="151" y="60" width="110" height="64" rx="2"/>
-          <text class="nl" x="206" y="88">build</text><text class="ns" x="206" y="105">ruff · pytest</text>
+          <text class="nl" x="206" y="88">lint</text><text class="ns" x="206" y="105">ruff</text>
 
           <rect class="n" x="293" y="60" width="110" height="64" rx="2"/>
-          <text class="nl" x="348" y="88">scan</text><text class="ns" x="348" y="105">trivy · checkov</text>
+          <text class="nl" x="348" y="88">test</text><text class="ns" x="348" y="105">pytest</text>
 
           <rect class="n" x="435" y="60" width="110" height="64" rx="2"/>
-          <text class="nl" x="490" y="88">ECR</text><text class="ns" x="490" y="105">image push</text>
+          <text class="nl" x="490" y="88">build</text><text class="ns" x="490" y="105">Docker · multi-stage</text>
 
           <rect class="n" x="577" y="60" width="110" height="64" rx="2"/>
-          <text class="nl" x="632" y="88">staging</text><text class="ns" x="632" y="105">automatic</text>
+          <text class="nl" x="632" y="88">GHCR</text><text class="ns" x="632" y="105">image by commit SHA</text>
 
-          <rect class="n n--gate" x="719" y="60" width="110" height="64" rx="2"/>
-          <text class="nl" x="774" y="88">gate</text><text class="ns" x="774" y="105">manual approval</text>
+          <rect class="n" x="719" y="60" width="110" height="64" rx="2"/>
+          <text class="nl" x="774" y="88">Render</text><text class="ns" x="774" y="105">deploy hook</text>
 
           <rect class="n n--live" x="861" y="60" width="110" height="64" rx="2"/>
-          <text class="nl" x="916" y="88">production</text><text class="ns" x="916" y="105">ALB · Fargate</text>
+          <text class="nl" x="916" y="88">verify</text><text class="ns" x="916" y="105">/health shows SHA</text>
 
           <path class="ar" d="M119 92 H147" marker-end="url(#a1)"/>
           <path class="ar" d="M261 92 H289" marker-end="url(#a1)"/>
@@ -391,11 +386,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
           <path class="ar" d="M687 92 H715" marker-end="url(#a1)"/>
           <path class="ar" d="M829 92 H857" marker-end="url(#a1)"/>
 
-          <path class="ar--alt" d="M916 124 V186 H490 V132" marker-end="url(#a1r)"/>
-          <text class="el--alt" x="704" y="203" text-anchor="middle">rollback — re-point to previous task definition, no rebuild</text>
-
           <text class="el" x="9" y="42">any failed check stops the run here</text>
           <path class="ar--soft" d="M9 48 V56"/>
+          <text class="el--alt" x="916" y="160" text-anchor="middle">no new SHA in 5 min → run fails</text>
         </svg>
       </figure>
 
@@ -587,7 +580,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
       <p>Stated plainly — earned, in progress, or planned. I would rather you know exactly what I have than be surprised in an interview.</p>
     </div>
     <dl class="creds">
-      <div class="cred"><dt>Bachelor of Science</dt><dd>Cloud Computing</dd><small>Purdue Global · expected September 2026</small></div>
+      <div class="cred"><dt>Bachelor of Science</dt><dd>Cloud Computing</dd><small>Purdue Global · expected 2028</small></div>
       <div class="cred"><dt>Certification · earned</dt><dd>Google Cybersecurity Professional</dd><small>Completed</small></div>
       <div class="cred"><dt>Certification · in progress</dt><dd>AWS Cloud Practitioner</dd><small>CLF-C02 · coursework complete, exam next</small><div class="bar" style="--w:80%"><i></i></div></div>
       <div class="cred"><dt>Certification · planned</dt><dd>AWS Solutions Architect – Associate</dd><small>SAA-C03, then HashiCorp Terraform Associate</small></div>
@@ -604,7 +597,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
     <h2 class="h2">Looking for an internship where I can ship.</h2>
     <p style="max-width:56ch;color:var(--ink-soft);margin:0">I'm looking for an internship or junior role where I can own a piece of the delivery path — pipelines, infrastructure, or on-call — with someone senior to review my work. Send me a pipeline that's slow or flaky and I'll tell you where I'd start.</p>
     <dl class="avail">
-      <div><dt>Availability</dt><dd>20–25 hrs/week now, full-time after September 2026</dd></div>
+      <div><dt>Availability</dt><dd>20–25 hrs/week while in school, full-time after graduation in 2028</dd></div>
       <div><dt>Location</dt><dd>Remote, or on-site within about 15 miles of Belleville, NJ</dd></div>
       <div><dt>On-site range</dt><dd>Newark · Jersey City · Montclair · Nutley · Clifton · Manhattan</dd></div>
       <div><dt>Response time</dt><dd>Same day, most days</dd></div>
@@ -627,27 +620,27 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
 
 <script>
 const DATA = {
-  outagewatch: {
-    kind: "Live system",
-    title: "OutageWatch",
-    lead: "A Flask service that polls cloud provider status feeds, normalizes the results into a common schema, and exposes current-state and historical views. It ships itself through the pipeline at the top of this page.",
-    tags: ["Python","Flask","Docker","ECS Fargate","ECR","Terraform","GitHub Actions","ALB"],
+  showcase: {
+    kind: "Pipeline build",
+    title: "flask-showcase",
+    lead: "A Flask service that shows the commit, image tag and build time of whatever build is running. Its GitHub Actions pipeline takes a push on main through lint, test, image build, deploy and a live health check.",
+    tags: ["Python","Flask","Docker","GitHub Actions","GHCR","Render","pytest","ruff"],
     duties: [
-      "Containerized the app and deployed it to ECS Fargate behind an application load balancer, with images published to ECR.",
-      "Defined every environment in Terraform — networking, load balancer, task definitions, and configuration in SSM Parameter Store — so staging and production differ only by variable values.",
-      "Gated the pipeline on ruff, pytest, pip-audit, Trivy, and Checkov before anything reaches a registry.",
-      "Deployed staging automatically on push to main; production waits behind a manual approval.",
-      "Built a rollback workflow that re-points the service at the previous task definition without a rebuild."
+      "Wrote a five-job GitHub Actions workflow: lint, test, build and push, deploy, verify. Each job runs only if the jobs before it pass.",
+      "Gated the image build on ruff and a seven-test pytest suite, so a failing test never produces an image.",
+      "Built a multi-stage Docker image that runs as a non-root user, tagged by commit SHA and pushed to GitHub Container Registry. Pull requests build the image but never push it.",
+      "Added a deploy job that calls a Render deploy hook, limited to pushes on main.",
+      "Added a verify job that polls /health for up to five minutes until the live service reports the commit just shipped, and fails the run if it never does."
     ],
     specs: [
-      ["Runtime","Flask · Docker · ECS Fargate"],
-      ["Delivery","GitHub Actions → ECR → ECS"],
-      ["Infrastructure","Terraform · ALB · SSM"],
-      ["Recovery","One-click rollback, under 5 min"]
+      ["Runtime","Flask · gunicorn · Docker"],
+      ["Delivery","GitHub Actions → GHCR → Render"],
+      ["Quality gates","ruff · pytest"],
+      ["Status","Lint, test and image publish passing; Render deploy being wired up"]
     ],
-    files: [],
-    lesson: "My first deploy pipeline had no approval gate, and I pushed a broken environment variable straight to production on a Sunday. The service came up healthy and returned wrong data for forty minutes before I noticed. That is why there is a manual gate now, and why the health check asserts response content and not just a 200.",
-    cta: null
+    files: [".github/workflows/ci-cd.yml","Dockerfile","docker-compose.yml","src/app.py","tests/test_app.py"],
+    lesson: "A green deploy step only proves a request was sent. The verify job exists because a service can accept a deploy and still serve the old build, so the pipeline is not done until the live page reports the exact commit it shipped.",
+    cta: {url: "https://github.com/Connorf88/flask-showcase", text: "View the code on GitHub →"}
   },
   infra: {
     kind: "Reference build",
@@ -777,7 +770,7 @@ tabs.forEach((t, i) => {
   });
 });
 
-render('outagewatch');
+render('showcase');
 </script>
 </body>
 </html>
