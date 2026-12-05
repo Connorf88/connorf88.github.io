@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Connor Fleming — CI/CD & Cloud Engineering</title>
 <meta name="description" content="CI/CD pipelines, container deployments, and ML model serving by Connor Fleming, cloud computing student in the NJ/NYC metro.">
+<meta name="theme-color" content="#12171A">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://connorf88.github.io/">
+<meta property="og:title" content="Connor Fleming — CI/CD &amp; Cloud Engineering">
+<meta property="og:description" content="CI/CD pipelines, container deployments, and ML model serving by Connor Fleming, cloud computing student in the NJ/NYC metro.">
+<meta property="og:image" content="https://connorf88.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Connor Fleming, DevOps: the distance between a commit and production.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312171A'/%3E%3Cpath d='M9 10l7 6-7 6' stroke='%2374C4A6' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M18 22h6' stroke='%23E4E8E4' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -167,6 +178,23 @@ section{border-top:1px solid var(--rule);padding:clamp(50px,7vw,84px) 0}
 .ar--soft{stroke:var(--rule);stroke-width:1.4;fill:none;stroke-dasharray:4 4}
 .el{font-family:var(--mono);font-size:9.5px;fill:var(--ink-soft)}
 .el--alt{font-family:var(--mono);font-size:9.5px;fill:var(--amber)}
+/* On narrow screens the wide SVG shrinks past legibility; show its steps as a list instead. */
+.flow-list,.flow-note{display:none}
+.flow-list{list-style:none;margin:0;padding:0;counter-reset:step}
+.flow-list li{counter-increment:step;position:relative;padding:0 0 18px 40px;display:flex;flex-direction:column;gap:2px}
+.flow-list li::before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:1px;
+  font-family:var(--mono);font-size:11px;font-weight:600;color:var(--ink-soft)}
+.flow-list li:not(:last-child)::after{content:"";position:absolute;left:8px;top:22px;bottom:4px;border-left:1px solid var(--rule)}
+.flow-list b{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--ink)}
+.flow-list span{font-family:var(--mono);font-size:12px;color:var(--ink-soft)}
+.flow-list li:last-child b{color:var(--pine)}
+.flow-note{font-family:var(--mono);font-size:12px;color:var(--ink-soft);margin:4px 0 0}
+.flow-note--alt{color:var(--amber)}
+@media(max-width:700px){
+  .diagram svg{display:none}
+  .flow-list{display:block}
+  .flow-note{display:block}
+}
 
 /* ---- stack grid ---- */
 .grid-head{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:baseline;justify-content:space-between;margin-top:30px}
@@ -328,7 +356,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
       <button class="pick" role="tab" id="tab-anomaly" aria-controls="panel" aria-selected="false" data-key="anomaly">
         <span class="pick__top"><span class="pick__kind is-ref">Lab project</span><span class="pick__yr">2025</span></span>
         <span class="pick__name">Time-Series Anomaly Detector</span>
-        <p class="pick__sub">Isolation Forest training and batch inference, set up for SageMaker's free tier.</p>
+        <p class="pick__sub">Isolation Forest training and batch scoring in plain Python scripts.</p>
       </button>
     </div>
 
@@ -350,7 +378,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
       <!-- flask-showcase: delivery flow -->
       <figure class="diagram" data-diagram="showcase">
         <figcaption>Delivery flow — commit to production</figcaption>
-        <svg viewBox="0 0 980 250" xmlns="http://www.w3.org/2000/svg" role="img"
+        <svg viewBox="0 0 980 180" xmlns="http://www.w3.org/2000/svg" role="img"
              aria-label="A push to main runs ruff and pytest, builds a Docker image, pushes it to GitHub Container Registry tagged by commit, triggers a Render deploy, then polls the health endpoint until the live service reports the new commit. A health check that never reports the commit fails the run.">
           <defs>
             <marker id="a1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
@@ -386,7 +414,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
           <path class="ar" d="M687 92 H715" marker-end="url(#a1)"/>
           <path class="ar" d="M829 92 H857" marker-end="url(#a1)"/>
 
-          <text class="el" x="9" y="42">any failed check stops the run here</text>
+          <text class="el" x="9" y="42">any failed step stops the run</text>
           <path class="ar--soft" d="M9 48 V56"/>
           <text class="el--alt" x="916" y="160" text-anchor="middle">no new SHA in 5 min → run fails</text>
         </svg>
@@ -474,29 +502,29 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
     </div>
     <div class="stackgrid">
       <div class="cell cell--core"><b>AWS</b><i>Cloud</i></div>
-      <div class="cell cell--core"><b>TERRAFORM</b><i>IaC</i></div>
       <div class="cell cell--core"><b>DOCKER</b><i>Containers</i></div>
       <div class="cell cell--core"><b>ACTIONS</b><i>CI/CD</i></div>
       <div class="cell cell--core"><b>PYTHON</b><i>Language</i></div>
       <div class="cell cell--core"><b>BASH</b><i>Shell</i></div>
       <div class="cell cell--core"><b>GIT</b><i>Version</i></div>
       <div class="cell cell--core"><b>LINUX</b><i>OS</i></div>
-      <div class="cell cell--core"><b>ECS</b><i>Fargate</i></div>
       <div class="cell cell--core"><b>YAML</b><i>Config</i></div>
-      <div class="cell cell--core"><b>ECR</b><i>Registry</i></div>
       <div class="cell cell--core"><b>IAM</b><i>Access</i></div>
-      <div class="cell"><b>K8S</b><i>EKS</i></div>
-      <div class="cell"><b>JENKINS</b><i>CI/CD</i></div>
+      <div class="cell"><b>K8S</b><i>kind · Minikube</i></div>
+      <div class="cell"><b>TENSORFLOW</b><i>ML</i></div>
+      <div class="cell"><b>SKLEARN</b><i>ML</i></div>
+      <div class="cell"><b>PANDAS</b><i>Data</i></div>
+      <div class="cell"><b>FLASK</b><i>Web</i></div>
+      <div class="cell"><b>PYTEST</b><i>Testing</i></div>
+      <div class="cell"><b>ANSIBLE</b><i>Config</i></div>
+      <div class="cell"><b>DYNAMODB</b><i>Database</i></div>
+      <div class="cell"><b>LAMBDA</b><i>Serverless</i></div>
       <div class="cell"><b>PROM</b><i>Metrics</i></div>
       <div class="cell"><b>GRAFANA</b><i>Dashboards</i></div>
       <div class="cell"><b>TRIVY</b><i>Scanning</i></div>
-      <div class="cell"><b>CHECKOV</b><i>IaC scan</i></div>
       <div class="cell"><b>PWSH</b><i>Shell</i></div>
-      <div class="cell"><b>POSTGRES</b><i>Database</i></div>
-      <div class="cell"><b>REDIS</b><i>Cache</i></div>
       <div class="cell"><b>AZURE</b><i>Cloud</i></div>
       <div class="cell"><b>GCP</b><i>Cloud</i></div>
-      <div class="cell"><b>LAMBDA</b><i>Serverless</i></div>
     </div>
   </div>
 </section>
@@ -595,8 +623,8 @@ const DATA = {
   anomaly: {
     kind: "Lab project",
     title: "Time-Series Anomaly Detector",
-    lead: "A time-series anomaly detection pipeline ported from Azure ML to run on AWS's free tier. It trains an Isolation Forest on a CSV and scores it in batch, with no always-on endpoint to pay for.",
-    tags: ["Python","scikit-learn","pandas","joblib","boto3","AWS SageMaker"],
+    lead: "A time-series anomaly detection pipeline ported from Azure ML into plain Python scripts that run locally or in a SageMaker notebook. It trains an Isolation Forest on a CSV and scores it in batch, with no always-on endpoint to pay for.",
+    tags: ["Python","scikit-learn","pandas","joblib"],
     duties: [
       "Wrote a training script that fits a scikit-learn Isolation Forest (100 trees) to time-series values and saves the model with joblib.",
       "Wrote a batch inference script that loads the model, labels each row as normal or anomalous and writes the results to a new CSV.",
@@ -605,7 +633,7 @@ const DATA = {
     specs: [
       ["Model","Isolation Forest · scikit-learn"],
       ["Inference","Batch, CSV in and out"],
-      ["Target","AWS SageMaker free tier"],
+      ["Runs on","Local or SageMaker notebook"],
       ["Status","Lab project, not production"]
     ],
     files: ["src/train.py","src/inference.py","requirements.txt"],
@@ -694,6 +722,30 @@ tabs.forEach((t, i) => {
     e.preventDefault();
     const next = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
     select(tabs[next].dataset.key, true);
+  });
+});
+
+// Build a phone-friendly list of each diagram's steps from the SVG's own labels.
+document.querySelectorAll('.diagram').forEach(fig => {
+  const svg = fig.querySelector('svg');
+  if(!svg) return;
+  const ol = document.createElement('ol');
+  ol.className = 'flow-list';
+  svg.querySelectorAll('text.nl').forEach(nl => {
+    const li = document.createElement('li');
+    const b = document.createElement('b'); b.textContent = nl.textContent; li.append(b);
+    const ns = nl.nextElementSibling;
+    if(ns && ns.classList.contains('ns')){
+      const sp = document.createElement('span'); sp.textContent = ns.textContent; li.append(sp);
+    }
+    ol.append(li);
+  });
+  fig.append(ol);
+  svg.querySelectorAll('text.el, text.el--alt').forEach(t => {
+    const p = document.createElement('p');
+    p.className = 'flow-note' + (t.classList.contains('el--alt') ? ' flow-note--alt' : '');
+    p.textContent = t.textContent;
+    fig.append(p);
   });
 });
 
