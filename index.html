@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Connor Fleming — CI/CD & Cloud Engineering</title>
-<meta name="description" content="CI/CD pipelines, Terraform infrastructure, and incident runbooks by Connor Fleming, cloud computing student in the NJ/NYC metro.">
+<meta name="description" content="CI/CD pipelines, container deployments, and ML model serving by Connor Fleming, cloud computing student in the NJ/NYC metro.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -259,7 +259,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
     <span class="status"><span class="dot"></span>Seeking a DevOps / cloud internship</span>
     <h1>The distance between a commit and <em>production</em>.</h1>
     <p class="lede">I build that path — pipelines, infrastructure as code, and the runbook for the night it breaks at 2&nbsp;a.m.</p>
-    <p class="fine">Cloud computing, Purdue Global — expected 2028. Belleville, NJ.<br>Everything below is built and documented, and labeled as either a pipeline build or a reference build.</p>
+    <p class="fine">Cloud computing, Purdue Global — expected 2028. Belleville, NJ.<br>Every project below links to its code on GitHub.</p>
 
     <div class="run" role="img" aria-label="A five-job deployment pipeline: lint, test, build and push a Docker image to GitHub Container Registry, deploy to Render, and verify that the live service reports the new commit.">
       <div class="run__bar">
@@ -294,12 +294,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
       <div class="tenet">
         <span class="tag">02 · Verify</span>
         <h3>A deploy isn't done until something checks it</h3>
-        <p>"It came up" is not the same as "it works." Every release runs a health check that asserts the specific things that break: database reachable, cache responding, certificate not expiring, endpoint returning what it should. If that check fails, the pipeline moves the traffic back before I've noticed.</p>
+        <p>"It came up" is not the same as "it works." In flask-showcase, the last pipeline job polls the live /health endpoint until it reports the exact commit that was just shipped. If it never does, the run fails instead of quietly looking green.</p>
       </div>
       <div class="tenet">
         <span class="tag">03 · Write it down</span>
-        <h3>The runbook gets written before the outage</h3>
-        <p>Documentation written during an incident is written by someone panicking. I write the recovery steps while the system is calm and I still remember why it's built this way, then I test them by actually breaking things in staging.</p>
+        <h3>If it isn't written down, it isn't finished</h3>
+        <p>Every project I publish ships with a README that says how to run it. flask-showcase also has a step-by-step setup guide with a troubleshooting section, written while I still remembered why each step was there.</p>
       </div>
     </div>
   </div>
@@ -310,8 +310,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
   <div class="wrap">
     <div class="sec-head">
       <span class="tag">Work</span>
-      <h2 class="h2">Three builds, one delivery model</h2>
-      <p>One is a working pipeline with its code on GitHub; two are reference environments I built to work through decisions I had no production experience to draw on. Pick one to see the stack, the reasoning, and the files behind it.</p>
+      <h2 class="h2">Three builds, from pipeline to model serving</h2>
+      <p>One is a CI/CD pipeline; two are small machine learning labs I built to learn how models get trained, packaged and served. Pick one to see the stack and the files behind it.</p>
     </div>
 
     <div class="picker" role="tablist" aria-label="Projects">
@@ -320,15 +320,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
         <span class="pick__name">flask-showcase</span>
         <p class="pick__sub">Flask service with a five-job GitHub Actions pipeline.</p>
       </button>
-      <button class="pick" role="tab" id="tab-infra" aria-controls="panel" aria-selected="false" data-key="infra">
-        <span class="pick__top"><span class="pick__kind is-ref">Reference build</span><span class="pick__yr">2026</span></span>
-        <span class="pick__name">Multi-AZ Reference Infrastructure</span>
-        <p class="pick__sub">EKS, Aurora, and Redis across three availability zones in Terraform.</p>
+      <button class="pick" role="tab" id="tab-tfserve" aria-controls="panel" aria-selected="false" data-key="tfserve">
+        <span class="pick__top"><span class="pick__kind is-ref">Lab project</span><span class="pick__yr">2025</span></span>
+        <span class="pick__name">TensorFlow Serving on Kubernetes</span>
+        <p class="pick__sub">A Keras model exported, containerized and served on Minikube.</p>
       </button>
-      <button class="pick" role="tab" id="tab-ops" aria-controls="panel" aria-selected="false" data-key="ops">
-        <span class="pick__top"><span class="pick__kind is-ref">Reference build</span><span class="pick__yr">2026</span></span>
-        <span class="pick__name">Operations &amp; Observability</span>
-        <p class="pick__sub">Deployment strategies, health checks, alerting, and an incident runbook.</p>
+      <button class="pick" role="tab" id="tab-anomaly" aria-controls="panel" aria-selected="false" data-key="anomaly">
+        <span class="pick__top"><span class="pick__kind is-ref">Lab project</span><span class="pick__yr">2025</span></span>
+        <span class="pick__name">Time-Series Anomaly Detector</span>
+        <p class="pick__sub">Isolation Forest training and batch inference, set up for SageMaker's free tier.</p>
       </button>
     </div>
 
@@ -392,116 +392,67 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
         </svg>
       </figure>
 
-      <!-- Infrastructure: multi-AZ -->
-      <figure class="diagram" data-diagram="infra" hidden>
-        <figcaption>Multi-AZ topology — one VPC, three availability zones</figcaption>
-        <svg viewBox="0 0 980 350" xmlns="http://www.w3.org/2000/svg" role="img"
-             aria-label="Traffic enters through an application load balancer into a VPC spanning three availability zones. Each zone holds a public subnet, a private subnet running EKS node groups, and a data layer with Aurora PostgreSQL and ElastiCache Redis.">
+      <!-- TensorFlow Serving: model to endpoint -->
+      <figure class="diagram" data-diagram="tfserve" hidden>
+        <figcaption>Model to endpoint — train, package, serve</figcaption>
+        <svg viewBox="0 0 980 180" xmlns="http://www.w3.org/2000/svg" role="img"
+             aria-label="A Keras model is trained and exported in SavedModel format, packaged into a TensorFlow Serving Docker image, deployed to Minikube as a one-replica Deployment on port 8501, and exposed through a NodePort Service for REST predictions.">
           <defs>
             <marker id="a2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
               <path d="M0 0 L8 4 L0 8 z" fill="#94A0A3"/>
             </marker>
           </defs>
 
-          <rect class="n n--live" x="380" y="8" width="220" height="48" rx="2"/>
-          <text class="nl" x="490" y="31">application load balancer</text>
-          <text class="ns" x="490" y="46">public subnets · TLS termination</text>
+          <rect class="n" x="9" y="60" width="110" height="64" rx="2"/>
+          <text class="nl" x="64" y="88">train</text><text class="ns" x="64" y="105">Keras · 4→10→3</text>
+          <rect class="n" x="179" y="60" width="110" height="64" rx="2"/>
+          <text class="nl" x="234" y="88">export</text><text class="ns" x="234" y="105">SavedModel · model/1</text>
+          <rect class="n" x="350" y="60" width="110" height="64" rx="2"/>
+          <text class="nl" x="405" y="88">image</text><text class="ns" x="405" y="105">tensorflow/serving</text>
+          <rect class="n" x="520" y="60" width="110" height="64" rx="2"/>
+          <text class="nl" x="575" y="88">Minikube</text><text class="ns" x="575" y="105">local cluster</text>
+          <rect class="n" x="691" y="60" width="110" height="64" rx="2"/>
+          <text class="nl" x="746" y="88">Deployment</text><text class="ns" x="746" y="105">1 replica · :8501</text>
+          <rect class="n n--live" x="861" y="60" width="110" height="64" rx="2"/>
+          <text class="nl" x="916" y="88">Service</text><text class="ns" x="916" y="105">NodePort 30007</text>
 
-          <rect class="n--zone" x="20" y="84" width="940" height="256" rx="2"/>
-          <text class="nz" x="34" y="104">VPC · 10.0.0.0/16 · KMS at rest, TLS in transit</text>
-
-          <path class="ar" d="M490 56 V72 H180 V114" marker-end="url(#a2)"/>
-          <path class="ar" d="M490 56 V114" marker-end="url(#a2)"/>
-          <path class="ar" d="M490 56 V72 H800 V114" marker-end="url(#a2)"/>
-
-          <g>
-            <rect class="n--zone" x="40" y="118" width="280" height="200" rx="2"/>
-            <text class="nz" x="52" y="136">us-east-1a</text>
-            <rect class="n" x="56" y="146" width="248" height="42" rx="2"/>
-            <text class="nl" x="180" y="166">public subnet</text><text class="ns" x="180" y="180">NAT gateway</text>
-            <rect class="n" x="56" y="198" width="248" height="42" rx="2"/>
-            <text class="nl" x="180" y="218">EKS node group</text><text class="ns" x="180" y="232">private subnet</text>
-            <rect class="n" x="56" y="250" width="248" height="52" rx="2"/>
-            <text class="nl" x="180" y="271">Aurora writer</text><text class="ns" x="180" y="288">Redis node 1</text>
-          </g>
-
-          <g>
-            <rect class="n--zone" x="350" y="118" width="280" height="200" rx="2"/>
-            <text class="nz" x="362" y="136">us-east-1b</text>
-            <rect class="n" x="366" y="146" width="248" height="42" rx="2"/>
-            <text class="nl" x="490" y="166">public subnet</text><text class="ns" x="490" y="180">NAT gateway</text>
-            <rect class="n" x="366" y="198" width="248" height="42" rx="2"/>
-            <text class="nl" x="490" y="218">EKS node group</text><text class="ns" x="490" y="232">private subnet</text>
-            <rect class="n" x="366" y="250" width="248" height="52" rx="2"/>
-            <text class="nl" x="490" y="271">Aurora replica</text><text class="ns" x="490" y="288">Redis node 2</text>
-          </g>
-
-          <g>
-            <rect class="n--zone" x="660" y="118" width="280" height="200" rx="2"/>
-            <text class="nz" x="672" y="136">us-east-1c</text>
-            <rect class="n" x="676" y="146" width="248" height="42" rx="2"/>
-            <text class="nl" x="800" y="166">public subnet</text><text class="ns" x="800" y="180">NAT gateway</text>
-            <rect class="n" x="676" y="198" width="248" height="42" rx="2"/>
-            <text class="nl" x="800" y="218">EKS node group</text><text class="ns" x="800" y="232">private subnet</text>
-            <rect class="n" x="676" y="250" width="248" height="52" rx="2"/>
-            <text class="nl" x="800" y="271">standby</text><text class="ns" x="800" y="288">Redis node 3</text>
-          </g>
+          <path class="ar" d="M119 92 H175" marker-end="url(#a2)"/>
+          <path class="ar" d="M289 92 H346" marker-end="url(#a2)"/>
+          <path class="ar" d="M460 92 H516" marker-end="url(#a2)"/>
+          <path class="ar" d="M630 92 H687" marker-end="url(#a2)"/>
+          <path class="ar" d="M801 92 H857" marker-end="url(#a2)"/>
         </svg>
       </figure>
 
-      <!-- Operations -->
-      <figure class="diagram" data-diagram="ops" hidden>
-        <figcaption>Release verification — what happens after deploy</figcaption>
-        <svg viewBox="0 0 980 320" xmlns="http://www.w3.org/2000/svg" role="img"
-             aria-label="A canary release is health checked. Passing checks shift all traffic and enter steady state. Failing checks trigger an automatic rollback, then the incident runbook and a postmortem. Prometheus scrapes every stage and fires the alerts.">
+      <!-- Anomaly detector: batch flow -->
+      <figure class="diagram" data-diagram="anomaly" hidden>
+        <figcaption>Batch flow — train once, score a file</figcaption>
+        <svg viewBox="0 0 980 180" xmlns="http://www.w3.org/2000/svg" role="img"
+             aria-label="train.py reads timeseries.csv and fits an Isolation Forest with 100 trees, saved with joblib. inference.py loads the model, labels each row as normal or anomalous, and writes predicted.csv.">
           <defs>
             <marker id="a3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
               <path d="M0 0 L8 4 L0 8 z" fill="#94A0A3"/>
             </marker>
-            <marker id="a3r" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
-              <path d="M0 0 L8 4 L0 8 z" fill="#E0A44E"/>
-            </marker>
           </defs>
 
-          <rect class="n" x="20" y="34" width="170" height="60" rx="2"/>
-          <text class="nl" x="105" y="60">deploy</text><text class="ns" x="105" y="77">canary · 10% traffic</text>
+          <rect class="n" x="9" y="60" width="110" height="64" rx="2"/>
+          <text class="nl" x="64" y="88">input</text><text class="ns" x="64" y="105">timeseries.csv</text>
+          <rect class="n" x="222" y="60" width="110" height="64" rx="2"/>
+          <text class="nl" x="277" y="88">train.py</text><text class="ns" x="277" y="105">Isolation Forest</text>
+          <rect class="n" x="435" y="60" width="110" height="64" rx="2"/>
+          <text class="nl" x="490" y="88">model</text><text class="ns" x="490" y="105">joblib file</text>
+          <rect class="n" x="648" y="60" width="110" height="64" rx="2"/>
+          <text class="nl" x="703" y="88">inference.py</text><text class="ns" x="703" y="105">batch scoring</text>
+          <rect class="n n--live" x="861" y="60" width="110" height="64" rx="2"/>
+          <text class="nl" x="916" y="88">output</text><text class="ns" x="916" y="105">predicted.csv</text>
 
-          <rect class="n n--gate" x="245" y="34" width="170" height="60" rx="2"/>
-          <text class="nl" x="330" y="60">health check</text><text class="ns" x="330" y="77">pods · db · cache · certs</text>
-
-          <rect class="n n--live" x="470" y="34" width="170" height="60" rx="2"/>
-          <text class="nl" x="555" y="60">shift traffic</text><text class="ns" x="555" y="77">blue-green cutover</text>
-
-          <rect class="n" x="695" y="34" width="170" height="60" rx="2"/>
-          <text class="nl" x="780" y="60">steady state</text><text class="ns" x="780" y="77">watch error budget</text>
-
-          <path class="ar" d="M190 64 H241" marker-end="url(#a3)"/>
-          <path class="ar" d="M415 64 H466" marker-end="url(#a3)"/>
-          <path class="ar" d="M640 64 H691" marker-end="url(#a3)"/>
-          <text class="el" x="440" y="56">pass</text>
-
-          <path class="ar--alt" d="M330 94 V160" marker-end="url(#a3r)"/>
-          <text class="el--alt" x="340" y="130">exit code ≠ 0</text>
-
-          <rect class="n" x="245" y="164" width="170" height="60" rx="2"/>
-          <text class="nl" x="330" y="190">rollback</text><text class="ns" x="330" y="207">previous version live</text>
-
-          <rect class="n" x="470" y="164" width="170" height="60" rx="2"/>
-          <text class="nl" x="555" y="190">incident runbook</text><text class="ns" x="555" y="207">8 scenarios</text>
-
-          <rect class="n" x="695" y="164" width="170" height="60" rx="2"/>
-          <text class="nl" x="780" y="190">postmortem</text><text class="ns" x="780" y="207">action items</text>
-
-          <path class="ar" d="M415 194 H466" marker-end="url(#a3)"/>
-          <path class="ar" d="M640 194 H691" marker-end="url(#a3)"/>
-
-          <rect class="n--zone" x="20" y="256" width="845" height="48" rx="2"/>
-          <text class="nz" x="34" y="285">Prometheus scrapes every stage · 20+ alert rules · alerts open the runbook</text>
-          <path class="ar--soft" d="M330 256 V230"/>
-          <path class="ar--soft" d="M555 256 V230"/>
-          <path class="ar--soft" d="M780 100 V150 M780 150 V256"/>
+          <path class="ar" d="M119 92 H218" marker-end="url(#a3)"/>
+          <path class="ar" d="M332 92 H431" marker-end="url(#a3)"/>
+          <path class="ar" d="M545 92 H644" marker-end="url(#a3)"/>
+          <path class="ar" d="M758 92 H857" marker-end="url(#a3)"/>
         </svg>
       </figure>
+
     </div>
   </div>
 </section>
@@ -547,27 +498,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
       <div class="cell"><b>GCP</b><i>Cloud</i></div>
       <div class="cell"><b>LAMBDA</b><i>Serverless</i></div>
     </div>
-  </div>
-</section>
-
-<!-- TARGETS -->
-<section id="targets" class="band">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="tag">Service targets</span>
-      <h2 class="h2">The numbers the design is built to hold</h2>
-      <p>Picking a number is the easy part. These are the objectives the reference architecture is actually sized for, each one paired with the alert rule that would tell you it had been breached and the runbook page you would open next.</p>
-    </div>
-    <dl class="metrics">
-      <div class="metric"><dt>Availability</dt><dd>99.95%<small>multi-AZ, auto-healing</small></dd></div>
-      <div class="metric"><dt>Deploy success</dt><dd>95%<small>rollback on failed check</small></dd></div>
-      <div class="metric"><dt>Time to recover</dt><dd>&lt; 5 min<small>previous task definition</small></dd></div>
-      <div class="metric"><dt>Commit to prod</dt><dd>&lt; 30 min<small>including approval hold</small></dd></div>
-      <div class="metric"><dt>Error rate</dt><dd>&lt; 0.1%<small>5xx, rolling window</small></dd></div>
-      <div class="metric"><dt>P95 latency</dt><dd>&lt; 500 ms<small>at the load balancer</small></dd></div>
-      <div class="metric"><dt>Monthly run cost</dt><dd>~$2,900<small>reserved + right-sized</small></dd></div>
-    </dl>
-    <p class="fine">These are design targets and modeled figures from the reference environment — not production results from a live customer workload. Happy to walk through how each is measured, alerted on, and what breaks it.</p>
   </div>
 </section>
 
@@ -642,49 +572,45 @@ const DATA = {
     lesson: "A green deploy step only proves a request was sent. The verify job exists because a service can accept a deploy and still serve the old build, so the pipeline is not done until the live page reports the exact commit it shipped.",
     cta: {url: "https://github.com/Connorf88/flask-showcase", text: "View the code on GitHub →"}
   },
-  infra: {
-    kind: "Reference build",
-    title: "Multi-AZ Reference Infrastructure",
-    lead: "A documented AWS architecture for a regulated workload, built to show the decisions rather than to serve traffic. Every trade-off is written down alongside the code.",
-    tags: ["Terraform","EKS","Aurora PostgreSQL","ElastiCache","KMS","IAM","VPC"],
+  tfserve: {
+    kind: "Lab project",
+    title: "TensorFlow Serving on Kubernetes",
+    lead: "A local, zero-cost model-serving setup: train a small Keras model, export it, package it in a TensorFlow Serving image and run it on a Minikube cluster. Every file was written in the terminal with nano.",
+    tags: ["Python","TensorFlow","Keras","Docker","TensorFlow Serving","Kubernetes","Minikube"],
     duties: [
-      "Provisioned a multi-AZ VPC with public and private subnets and an EKS cluster spanning three availability zones.",
-      "Added Aurora PostgreSQL and a three-node ElastiCache Redis cluster for high availability at the data layer.",
-      "Encrypted data at rest with KMS and scoped IAM roles to least privilege, with CloudWatch logging throughout.",
-      "Kept one variable surface for region, environment, node sizing, and retention, so environments differ by values and not by code.",
-      "Documented why EKS over self-managed Kubernetes, and what the multi-AZ choice costs per month."
+      "Wrote a Python script that trains a small Keras classifier and exports it in TensorFlow SavedModel format.",
+      "Built a Docker image on tensorflow/serving that loads the exported model.",
+      "Wrote a Kubernetes Deployment and a NodePort Service to run the model on Minikube and expose its REST endpoint on port 8501."
     ],
     specs: [
-      ["Scope","VPC · EKS · Aurora · Redis"],
-      ["Zones","3 availability zones"],
-      ["Security","KMS at rest, TLS in transit"],
-      ["Status","Reference build, not production"]
+      ["Model","Keras dense network"],
+      ["Serving","TensorFlow Serving · REST :8501"],
+      ["Cluster","Minikube, one replica"],
+      ["Status","Local lab, not production"]
     ],
-    files: ["terraform-main.tf","terraform-variables.tf","ARCHITECTURE.md"],
-    lesson: "Multi-AZ is not free and it is not automatic. Spreading across three zones roughly doubled the data-layer cost and introduced cross-zone transfer charges I had not budgeted for. It also does nothing for you if the application cannot tolerate a replica being promoted mid-request. High availability is an application property that infrastructure enables, not a checkbox in Terraform.",
-    cta: null
+    files: ["export_model.py","Dockerfile","deployment.yaml","service.yaml"],
+    lesson: "",
+    cta: {url: "https://github.com/Connorf88/nano-k8s-tensorflow", text: "View the code on GitHub →"}
   },
-  ops: {
-    kind: "Reference build",
-    title: "Operations & Observability",
-    lead: "The part of the job that happens after deploy. Deployment strategies, automated health verification, alerting, and a runbook written for someone reading it half-awake.",
-    tags: ["Bash","Python","Prometheus","Grafana","Jenkins","GitHub Actions"],
+  anomaly: {
+    kind: "Lab project",
+    title: "Time-Series Anomaly Detector",
+    lead: "A time-series anomaly detection pipeline ported from Azure ML to run on AWS's free tier. It trains an Isolation Forest on a CSV and scores it in batch, with no always-on endpoint to pay for.",
+    tags: ["Python","scikit-learn","pandas","joblib","boto3","AWS SageMaker"],
     duties: [
-      "Wrote a deployment script supporting blue-green, canary, and rolling releases behind one interface, each verifying health before traffic moves.",
-      "Built a Python health checker covering cluster, pod, service, database, cache, endpoint, and certificate state, exiting non-zero so a pipeline can act on it.",
-      "Configured Prometheus scraping for cluster, node, application, database, and ingress metrics with more than twenty alert rules.",
-      "Authored an incident runbook covering eight failure scenarios with detection signals, first moves, and root-cause paths.",
-      "Implemented the same delivery model in declarative Jenkins to compare parallel stages and approval gating against GitHub Actions."
+      "Wrote a training script that fits a scikit-learn Isolation Forest (100 trees) to time-series values and saves the model with joblib.",
+      "Wrote a batch inference script that loads the model, labels each row as normal or anomalous and writes the results to a new CSV.",
+      "Kept every step as a plain script so it runs the same locally or in a SageMaker notebook."
     ],
     specs: [
-      ["Strategies","Blue-green · canary · rolling"],
-      ["Alerting","20+ Prometheus rules"],
-      ["Runbook","8 incident scenarios"],
-      ["Status","Reference build, not production"]
+      ["Model","Isolation Forest · scikit-learn"],
+      ["Inference","Batch, CSV in and out"],
+      ["Target","AWS SageMaker free tier"],
+      ["Status","Lab project, not production"]
     ],
-    files: ["deployment-script.sh","health-check.py","prometheus-config.yml","INCIDENT_RUNBOOK.md","Jenkinsfile"],
-    lesson: "My first alert set fired constantly and I started ignoring it, which is worse than having no alerting at all. Cutting twenty rules down to the ones that actually mean someone has to wake up made the remaining ones trustworthy. An alert that does not have a runbook page behind it is just noise with a siren attached.",
-    cta: null
+    files: ["src/train.py","src/inference.py","requirements.txt"],
+    lesson: "",
+    cta: {url: "https://github.com/Connorf88/anomaly-detector-sagemaker", text: "View the code on GitHub →"}
   }
 };
 
@@ -730,6 +656,7 @@ function render(key){
   }
 
   document.getElementById('d-lesson').textContent = d.lesson;
+  document.querySelector('.lesson').hidden = !d.lesson;
 
   document.querySelectorAll('.diagram').forEach(f => {
     f.hidden = f.dataset.diagram !== key;
